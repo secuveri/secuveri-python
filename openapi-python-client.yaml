@@ -1,0 +1,4 @@
+# Settings for openapi-python-client, used by scripts/regenerate.sh
+project_name_override: secuveri-openapi
+package_name_override: openapi
+post_hooks: []
