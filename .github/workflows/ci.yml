@@ -17,12 +17,11 @@ jobs:
         python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - run: python -m pip install --upgrade pip
-      - run: python -m pip install -e ".[test]"
-      - run: python -m pytest -q
+      # uv also provides Python versions that the runner image no longer ships (3.9 on Ubuntu 26.04).
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python ${{ matrix.python-version }} .venv
+      - run: uv pip install --python .venv -e ".[test]"
+      - run: .venv/bin/python -m pytest -q
 
   build:
     runs-on: ubuntu-latest
